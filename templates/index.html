@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ site_info.title }} - Industry Trends & Innovation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-code"></i>
+                    <span>{{ site_info.title }}</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#trends">Trends</a></li>
+                    <li><a href="#technologies">Technologies</a></li>
+                    <li><a href="#practices">Best Practices</a></li>
+                    <li><a href="#about">About</a></li>
+                </ul>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search..." />
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>{{ site_info.description }}</h1>
+                <p>{{ site_info.tagline }}</p>
+                <a href="#trends" class="cta-button">Start Reading</a>
+                <div class="analytics-display">
+                    <span id="pageViews">Loading views...</span>
+                </div>
+            </div>
+            <div class="hero-image">
+                <i class="fas fa-rocket"></i>
+            </div>
+        </section>
+
+        <section id="trends" class="section">
+            <div class="container">
+                <h2 class="section-title">Industry Trends</h2>
+                <div class="blog-grid">
+                    {% for trend in trends %}
+                    <article class="blog-card" data-section="trends">
+                        <div class="card-header">
+                            <i class="{{ trend.icon }}"></i>
+                            <span class="category">{{ trend.category }}</span>
+                        </div>
+                        <h3>{{ trend.title }}</h3>
+                        <p>{{ trend.description }}</p>
+                        <div class="card-meta">
+                            <span><i class="fas fa-calendar"></i> {{ trend.date }}</span>
+                            <span><i class="fas fa-clock"></i> {{ trend.read_time }}</span>
+                        </div>
+                        <div class="key-points">
+                            <h4>Key Insights:</h4>
+                            <ul>
+                                {% for insight in trend.key_insights %}
+                                <li>{{ insight }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </article>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+        <section id="technologies" class="section alt-bg">
+            <div class="container">
+                <h2 class="section-title">Innovative Technologies</h2>
+                <div class="tech-showcase">
+                    {% for tech in technologies %}
+                    <div class="tech-item" data-section="technologies">
+                        <div class="tech-icon">
+                            <i class="{{ tech.icon }}"></i>
+                        </div>
+                        <h3>{{ tech.title }}</h3>
+                        <p>{{ tech.description }}</p>
+                        <div class="tech-details">
+                            <h4>Current Developments:</h4>
+                            <ul>
+                                {% for development in tech.developments %}
+                                <li>{{ development }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+        <section id="practices" class="section">
+            <div class="container">
+                <h2 class="section-title">Best Practices</h2>
+                <div class="practices-grid">
+                    {% for practice_category in practices %}
+                    <div class="practice-category" data-section="practices">
+                        <h3><i class="{{ practice_category.icon }}"></i> {{ practice_category.category }}</h3>
+                        <div class="practice-list">
+                            {% for item in practice_category.items %}
+                            <div class="practice-item">
+                                <h4>{{ item.title }}</h4>
+                                <p>{{ item.description }}</p>
+                                <ul>
+                                    {% for point in item.points %}
+                                    <li>{{ point }}</li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section alt-bg">
+            <div class="container">
+                <div class="about-content" data-section="about">
+                    <h2>About {{ site_info.title }}</h2>
+                    <p>{{ about.description }}</p>
+                    
+                    <div class="stats">
+                        {% for stat in about.stats %}
+                        <div class="stat-item">
+                            <h3 class="counter" data-target="{{ stat.number }}">0{{ stat.suffix if stat.suffix else '' }}</h3>
+                            <p>{{ stat.label }}</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="methodology">
+                        <h3>Our Research Methodology</h3>
+                        <div class="method-steps">
+                            {% for method in about.methodology %}
+                            <div class="method-step">
+                                <i class="{{ method.icon }}"></i>
+                                <h4>{{ method.title }}</h4>
+                                <p>{{ method.description }}</p>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search Results Modal -->
+        <div id="searchModal" class="search-modal">
+            <div class="search-modal-content">
+                <div class="search-modal-header">
+                    <h3>Search Results</h3>
+                    <button class="close-search">&times;</button>
+                </div>
+                <div id="searchResults" class="search-results">
+                    <!-- Results will be populated by Python/JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Newsletter Modal -->
+        <div id="newsletterModal" class="newsletter-modal">
+            <div class="newsletter-content">
+                <button class="close-newsletter">&times;</button>
+                <h3>Stay Updated!</h3>
+                <p>Get the latest tech insights delivered to your inbox.</p>
+                <form id="newsletterForm">
+                    <input type="email" id="emailInput" placeholder="Enter your email" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+                <div id="newsletterMessage"></div>
+            </div>
+        </div>
+
+        <!-- Performance Dashboard -->
+        <div id="performanceDashboard" class="performance-dashboard">
+            <button id="performanceToggle" class="performance-toggle">
+                <i class="fas fa-chart-line"></i>
+            </button>
+            <div class="performance-content">
+                <h4>Performance Metrics</h4>
+                <div id="performanceMetrics">
+                    <!-- Metrics will be populated by Python -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <i class="fas fa-code"></i>
+                        <span>{{ site_info.title }}</span>
+                    </div>
+                    <p>{{ site_info.tagline }}</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#trends">Industry Trends</a></li>
+                        <li><a href="#technologies">Technologies</a></li>
+                        <li><a href="#practices">Best Practices</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-medium"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Analytics</h4>
+                    <div id="analyticsDisplay">
+                        <p>Loading analytics...</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; {{ '' | current_year }} {{ site_info.title }}. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Reading Progress Bar -->
+    <div class="reading-progress" id="readingProgress"></div>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
